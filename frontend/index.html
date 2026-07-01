@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager — API Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="nav-brand">📋 TaskManager</div>
+    <div class="nav-right">
+      <span id="apiBaseLabel" class="api-base-label"></span>
+      <span id="userBadge" class="user-badge hidden"></span>
+      <button id="logoutBtn" class="btn btn-ghost hidden">Logout</button>
+    </div>
+  </nav>
+
+  <!-- ===== AUTH VIEW ===== -->
+  <main id="authView" class="container">
+    <div class="auth-card">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="login">Login</button>
+        <button class="tab-btn" data-tab="register">Register</button>
+      </div>
+
+      <form id="loginForm" class="auth-form">
+        <h2>Welcome back</h2>
+        <label>Email
+          <input type="email" id="loginEmail" required placeholder="you@example.com" />
+        </label>
+        <label>Password
+          <input type="password" id="loginPassword" required placeholder="••••••••" />
+        </label>
+        <button type="submit" class="btn btn-primary">Log In</button>
+      </form>
+
+      <form id="registerForm" class="auth-form hidden">
+        <h2>Create an account</h2>
+        <label>Name
+          <input type="text" id="registerName" required placeholder="Jane Doe" />
+        </label>
+        <label>Email
+          <input type="email" id="registerEmail" required placeholder="you@example.com" />
+        </label>
+        <label>Password
+          <input type="password" id="registerPassword" required placeholder="Min 8 chars, 1 number" />
+        </label>
+        <button type="submit" class="btn btn-primary">Register</button>
+      </form>
+
+      <details class="settings">
+        <summary>API settings</summary>
+        <label>API Base URL
+          <input type="text" id="apiBaseInput" placeholder="http://localhost:5000/api/v1" />
+        </label>
+        <button id="saveApiBase" class="btn btn-ghost">Save</button>
+      </details>
+    </div>
+  </main>
+
+  <!-- ===== DASHBOARD VIEW ===== -->
+  <main id="dashboardView" class="container hidden">
+    <div class="dashboard-header">
+      <div>
+        <h1>Your Tasks</h1>
+        <p class="subtitle">Protected route — requires a valid JWT</p>
+      </div>
+      <button id="newTaskBtn" class="btn btn-primary">+ New Task</button>
+    </div>
+
+    <div class="filters">
+      <select id="statusFilter">
+        <option value="">All statuses</option>
+        <option value="pending">Pending</option>
+        <option value="in-progress">In Progress</option>
+        <option value="completed">Completed</option>
+      </select>
+      <button id="refreshBtn" class="btn btn-ghost">Refresh</button>
+      <span id="adminSummaryLink" class="admin-link hidden">View admin summary →</span>
+    </div>
+
+    <div id="taskList" class="task-list"></div>
+    <div id="pagination" class="pagination"></div>
+  </main>
+
+  <!-- ===== TASK MODAL ===== -->
+  <div id="taskModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h2 id="modalTitle">New Task</h2>
+      <form id="taskForm">
+        <input type="hidden" id="taskId" />
+        <label>Title
+          <input type="text" id="taskTitle" required maxlength="150" />
+        </label>
+        <label>Description
+          <textarea id="taskDescription" maxlength="2000" rows="3"></textarea>
+        </label>
+        <div class="form-row">
+          <label>Status
+            <select id="taskStatus">
+              <option value="pending">Pending</option>
+              <option value="in-progress">In Progress</option>
+              <option value="completed">Completed</option>
+            </select>
+          </label>
+          <label>Priority
+            <select id="taskPriority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancelModal" class="btn btn-ghost">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== ADMIN SUMMARY MODAL ===== -->
+  <div id="summaryModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h2>Admin: Task Status Summary</h2>
+      <div id="summaryContent"></div>
+      <div class="modal-actions">
+        <button type="button" id="closeSummary" class="btn btn-primary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
