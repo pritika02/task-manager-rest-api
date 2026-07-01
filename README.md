@@ -1,4 +1,4 @@
-# Backend Developer Intern — Project Assignment
+# Backend Developer Intern Project Assignment
 
 A REST API with JWT authentication, role-based access control (user/admin),
 and full CRUD on a `Task` entity — plus a small vanilla-JS frontend to
